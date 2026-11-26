@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1626">
+<meta name="description" content="Trabzonspor maçları, puan durumu, kadro ve haberleri tek yerde.">
+<title>Trabzonspor | Canlı Takip Merkezi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bordo:#a3153f;--blue:#1f93e6;--bg:#f2f5fa;--card:#fff;--ink:#0f1f33;--muted:#6b7a8d;--line:#e4eaf2;--soft:#f0f4f9;--ok:#14a46f;--warn:#e29a1b;--bad:#e0455a;--shadow:0 10px 30px rgba(15,31,51,.07);--nav:#0a1626;--r:18px}
+:root[data-theme=dark]{--bg:#070f1b;--card:#0e1a2b;--ink:#e8eef6;--muted:#8a9bb0;--line:#1a2a40;--soft:#13243a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1440px;margin:auto;min-height:100vh}
+/* sidebar */
+aside{position:sticky;top:0;height:100vh;background:var(--nav);color:#fff;padding:24px 16px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px}
+.crest{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 8px 22px #1f93e640;flex:none}.crest span{font:800 16px Sora;color:var(--bordo)}.crest img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain}
+.brand b{font:800 16px Sora;display:block}.brand small{color:#8aa0b8;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.nav{display:grid;gap:4px}.nav a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;color:#a8b9cc;font-weight:500;transition:.15s}
+.nav a svg{width:20px;height:20px;flex:none}.nav a:hover{background:#ffffff12;color:#fff}.nav a.on{background:linear-gradient(90deg,#a3153f55,#1f93e622);color:#fff;box-shadow:inset 3px 0 var(--bordo)}
+.side-foot{margin-top:auto;padding:16px 8px 0;border-top:1px solid #ffffff17;color:#8aa0b8;font-size:12px}
+/* main */
+main{padding:22px 32px 60px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top h1{font:800 22px Sora;margin:0;letter-spacing:-.4px}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12px;color:var(--muted);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.dot.ok{background:var(--ok);box-shadow:0 0 0 4px #14a46f26}.dot.warn{background:var(--warn);box-shadow:0 0 0 4px #e29a1b26}.dot.bad{background:var(--bad);box-shadow:0 0 0 4px #e0455a26}.dot.live{background:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #e0455a00;opacity:.6}}
+.ibtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.ibtn svg{width:18px;height:18px}.ibtn.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.view{display:none;animation:fade .25s}.view.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:26px;color:#fff;background:radial-gradient(600px 300px at 90% -20%,#1f93e655,transparent),linear-gradient(120deg,#7d1230,#0d2340 70%);box-shadow:var(--shadow)}
+.hero:after{content:none}
+.tiger-mark{position:absolute;right:22px;bottom:8px;width:190px;height:190px;opacity:.22;pointer-events:none;z-index:0;filter:drop-shadow(0 8px 22px #0004)}.tiger-mark path,.tiger-mark circle{vector-effect:non-scaling-stroke}.tiger-line{fill:none;stroke:#f5b4c5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.tiger-fill{fill:#f5b4c5}.tiger-cut{fill:#7d1230}
+.hero-tag{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700;color:#9fd3f7;display:flex;align-items:center;gap:8px}
+.mt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:18px 0 14px;position:relative;z-index:1}
+.mt .t{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font:700 15px Sora}
+.mt .vs{font:700 13px Sora;color:#9fb6cc;text-align:center}.mt .vs big{display:block;font:800 34px Sora;color:#fff;letter-spacing:1px}
+.lg{position:relative;width:56px;height:56px;border-radius:16px;background:#ffffff1c;border:1px solid #ffffff26;display:grid;place-items:center;font:800 14px Sora;overflow:hidden;flex:none}
+.lg img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+.sm .lg,.lg.sm{width:26px;height:26px;border-radius:8px;font-size:9px;background:var(--soft);border:0;color:var(--muted)}.sm .lg img,.lg.sm img{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
+.meta{text-align:center;color:#b6c8d9;font-size:12px;position:relative;z-index:1}
+.cd{display:flex;justify-content:center;gap:8px;margin-top:14px;position:relative;z-index:1}
+.cd div{background:#ffffff16;border:1px solid #ffffff1f;border-radius:12px;min-width:58px;padding:8px 6px;text-align:center}.cd b{display:block;font:800 20px Sora}.cd span{font-size:10px;color:#a9bed2;text-transform:uppercase;letter-spacing:.8px}
+/* layout */
+.grid{display:grid;gap:16px;margin-top:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1.2fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 2px 10px #0f1f3308;min-width:0}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ch h3{font:700 15px Sora;margin:0}
+.more{font-size:12px;color:var(--blue);font-weight:600;background:none;border:0;padding:4px}
+.form{display:flex;gap:6px;align-items:center;margin-bottom:12px}.fb{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 11px Sora}
+.fb.G{background:#14a46f22;color:var(--ok)}.fb.B{background:#e29a1b22;color:var(--warn)}.fb.M{background:#e0455a22;color:var(--bad)}
+/* table */
+.tw{overflow-x:auto;margin:0 -6px;padding:0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;text-align:center;padding:0 6px 8px}td{padding:9px 6px;border-top:1px solid var(--line);text-align:center}
+th:nth-child(2),td:nth-child(2){text-align:left}.cl{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:600}
+tr.me td{background:linear-gradient(90deg,#a3153f18,#1f93e618);font-weight:800}tr.me td:first-child{border-radius:10px 0 0 10px;box-shadow:inset 3px 0 var(--bordo)}tr.me td:last-child{border-radius:0 10px 10px 0}
+td.pt{font-weight:800}.rk{color:var(--muted);width:30px}.neg{color:var(--bad)}.pos{color:var(--ok)}
+/* matches */
+.fx{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.fx:first-of-type{border-top:0}
+.fd{width:50px;text-align:center;font-size:11px;color:var(--muted);line-height:1.3;flex:none}.fd b{display:block;color:var(--ink);font:700 15px Sora}
+.ft{flex:1;min-width:0}.fr{display:flex;align-items:center;gap:9px;padding:3px 0;font-weight:600}.fr span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.fr b{font:800 14px Sora}.fr.w{font-weight:800}
+.bd{font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;background:var(--soft);color:var(--muted);white-space:nowrap}.bd.live{background:#e0455a22;color:var(--bad)}
+/* news */
+.nw{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.nw:first-child{border-top:0;padding-top:0}
+.ni{width:92px;height:72px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--bordo),var(--blue));background-size:cover;background-position:center;display:grid;place-items:center;color:#ffffffcc;font:800 18px Sora}
+.nw h4{margin:0 0 6px;font:700 14px/1.4 Inter;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nw small{color:var(--muted);font-size:12px}.nw small b{color:var(--blue);font-weight:600}
+.nw:hover h4{color:var(--blue)}
+/* squad */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pl{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.no{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#a3153f22,#1f93e622);display:grid;place-items:center;font:800 15px Sora;color:var(--bordo);flex:none}
+:root[data-theme=dark] .no{color:#8cc9f5}.pl b{display:block;font-weight:700}.pl small{color:var(--muted);font-size:12px}
+.inj{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.inj:first-of-type{border-top:0}.inj>div{flex:1;min-width:0}.inj b{display:block}.inj small{color:var(--muted)}.inj-news{display:block;padding:11px 0;border-top:1px solid var(--line)}.inj-news:first-child{border-top:0}.inj-news b{display:block;font-size:13px;line-height:1.4}.inj-news small{display:block;color:var(--muted);margin-top:4px}.inj-note{font-size:11px;color:var(--muted);padding-top:8px}.tm-link{display:inline-flex;margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--soft);color:var(--blue);font-size:11px;font-weight:700}.tg{font-size:11px;font-weight:700;color:var(--bad);background:#e0455a1f;padding:5px 9px;border-radius:8px}
+.ok-state{color:var(--ok);background:#14a46f14;border-radius:12px;padding:14px;font-weight:600}
+.empty{color:var(--muted);padding:10px 0;font-size:13px}.err{color:var(--muted);padding:6px 0}.err button{margin-left:6px;border:0;background:var(--soft);padding:6px 12px;border-radius:8px;font-weight:600;color:var(--blue)}
+.sk{height:44px;border-radius:12px;margin:8px 0;background:linear-gradient(90deg,var(--soft) 25%,var(--line) 50%,var(--soft) 75%);background-size:200% 100%;animation:sh 1.3s infinite}@keyframes sh{to{background-position:-200% 0}}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.links a{font-size:12px;font-weight:600;padding:8px 12px;border-radius:10px;background:var(--soft);color:var(--blue)}
+.foot{color:var(--muted);font-size:11px;margin:22px 2px 0}
+/* mobile nav */
+.bn{display:none}
+@media(max-width:900px){
+ .app{display:block}aside{display:none}
+ main{padding:14px 14px calc(92px + env(safe-area-inset-bottom))}
+ .top h1{font-size:19px}.pill span.t{display:none}
+ .hero{padding:20px 16px;border-radius:20px}.mt .t{font-size:13px}.lg{width:50px;height:50px}.mt .vs big{font-size:28px}.cd div{min-width:52px}
+ .tiger-mark{width:132px;height:132px;right:8px;bottom:2px;opacity:.15}
+ .g2,.g3{grid-template-columns:1fr}.card{padding:15px}.ni{width:80px;height:64px}
+ .bn{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;background:var(--nav);border-radius:22px;padding:7px;box-shadow:0 12px 34px #0007;justify-content:space-between}
+ .bn a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:16px;color:#8fa4ba;font-size:10px;font-weight:600}
+ .bn a svg{width:21px;height:21px}.bn a.on{background:linear-gradient(135deg,#a3153f,#1f6fb0);color:#fff}
+ .sq{grid-template-columns:1fr 1fr}.pl{padding:10px;gap:9px}.no{width:34px;height:34px;font-size:13px}
+ .fd{width:42px}
+}
+@media(max-width:380px){.sq{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M19 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8 8h7M8 12h7M8 16h4"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+</defs></svg>
+
+<div class="app">
+<aside>
+ <div class="brand"><div class="crest"><span>TS</span><img src="https://www.trabzonspor.org.tr/footer/logo.png" alt="Trabzonspor arması" onerror="this.remove()"></div><div><b>Trabzonspor</b><small>Takip merkezi</small></div></div>
+ <nav class="nav" id="nav">
+  <a href="#home" data-v="home"><svg><use href="#i-home"/></svg>Genel Bakış</a>
+  <a href="#news" data-v="news"><svg><use href="#i-news"/></svg>Haberler</a>
+  <a href="#table" data-v="table"><svg><use href="#i-table"/></svg>Puan Durumu</a>
+  <a href="#matches" data-v="matches"><svg><use href="#i-cal"/></svg>Maçlar</a>
+  <a href="#europe" data-v="europe"><svg><use href="#i-table"/></svg>Avrupa</a>
+  <a href="#squad" data-v="squad"><svg><use href="#i-users"/></svg>Kadro & Sağlık</a>
+ </nav>
+ <div class="side-foot"><b style="color:#fff">Bize her yer Trabzon</b><br>Fırtına'nın canlı takip merkezi.</div>
+</aside>
+
+<main>
+ <div class="top">
+  <h1 id="title">Genel Bakış</h1>
+  <div class="tools">
+   <span class="pill"><i class="dot" id="sdot"></i><span class="t" id="stxt">Bağlanıyor…</span></span>
+   <button class="ibtn" id="theme" aria-label="Tema"><svg><use href="#i-moon"/></svg></button>
+   <button class="ibtn" id="refresh" aria-label="Yenile"><svg><use href="#i-ref"/></svg></button>
+  </div>
+ </div>
+
+ <section class="view" id="v-home">
+  <div class="hero" id="hero"><div class="sk" style="height:150px;background:#ffffff14"></div></div>
+  <div class="grid g3">
+   <div class="card"><div class="ch"><h3>Puan durumu</h3><button class="more" data-go="table">Tümü →</button></div><div class="form" id="form"></div><div id="mini-table"><div class="sk"></div><div class="sk"></div></div></div>
+   <div class="card"><div class="ch"><h3>Yaklaşan maçlar</h3><button class="more" data-go="matches">Tümü →</button></div><div id="mini-up"><div class="sk"></div><div class="sk"></div></div></div>
+   <div class="card"><div class="ch"><h3>Avrupa maçları</h3><button class="more" data-go="europe">Tümü →</button></div><div id="mini-euro"><div class="sk"></div></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="ch"><h3>Son haberler</h3><button class="more" data-go="news">Tümü →</button></div><div id="mini-news"><div class="sk"></div><div class="sk"></div></div></div>
+ </section>
+
+ <section class="view" id="v-news">
+  <div class="card"><div class="ch"><h3>Trabzonspor haberleri</h3><span class="pill" id="news-src">—</span></div><div id="news"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <div class="links"><a href="https://www.trabzonspor.org.tr/tr/haberler" target="_blank" rel="noopener">Resmi site ↗</a><a href="https://www.ntvspor.net/trabzonspor" target="_blank" rel="noopener">NTV Spor ↗</a><a href="https://www.fanatik.com.tr/trabzonspor" target="_blank" rel="noopener">Fanatik ↗</a><a href="https://www.sporx.com/trabzonspor" target="_blank" rel="noopener">Sporx ↗</a></div></div>
+ </section>
+
+ <section class="view" id="v-table">
+  <div class="card"><div class="ch"><h3 id="lname">Trendyol Süper Lig</h3><span class="pill" id="lseason">—</span></div><div class="tw" id="full-table"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <div class="links"><a href="https://www.espn.com/soccer/standings/_/league/tur.1" target="_blank" rel="noopener">ESPN tablo ↗</a><a href="https://www.tff.org/default.aspx?pageID=198" target="_blank" rel="noopener">TFF ↗</a></div></div>
+ </section>
+
+ <section class="view" id="v-matches">
+  <div class="grid g2" style="margin-top:0">
+   <div class="card"><div class="ch"><h3>Yaklaşan maçlar</h3></div><div id="upcoming"><div class="sk"></div><div class="sk"></div></div></div>
+   <div class="card"><div class="ch"><h3>Son maçlar</h3></div><div id="recent"><div class="sk"></div><div class="sk"></div></div></div>
+  </div>
+ </section>
+
+  <section class="view" id="v-europe">
+   <div class="card"><div class="ch"><h3>Trabzonspor Avrupa maçları</h3><span class="pill" id="euro-season">UEFA · 2026/27</span></div><div class="grid g2" style="margin-top:0"><div><h4 style="margin:8px 0;color:var(--muted)">Yaklaşan maçlar</h4><div id="euro-upcoming"><div class="sk"></div></div></div><div><h4 style="margin:8px 0;color:var(--muted)">Sonuçlanan maçlar</h4><div id="euro-recent"><div class="sk"></div></div></div></div></div>
+   <div class="card" style="margin-top:16px"><div class="ch"><h3 id="euro-table-title">UEFA Conference League</h3><span class="pill" id="euro-rank">Trabzonspor tablosu</span></div><div class="chips" id="euro-tabs"><button class="chip on" data-ecomp="conf">Konferans Ligi</button><button class="chip" data-ecomp="europa">Avrupa Ligi</button><button class="chip" data-ecomp="champions">Şampiyonlar Ligi</button></div><div class="tw" id="euro-table"><div class="sk"></div><div class="sk"></div></div><div class="links" id="euro-links"></div></div>
+  </section>
+
+ <section class="view" id="v-squad">
+  <div class="grid g3" style="margin-top:0">
+   <div class="card"><div class="ch"><h3>Kadro</h3><span class="pill" id="sq-count">—</span></div><div class="chips" id="pos-chips"></div><div class="sq" id="squad"><div class="sk"></div><div class="sk"></div></div></div>
+  <div class="card" style="align-self:start"><div class="ch"><h3>Sakatlıklar</h3><span class="pill" id="injury-updated">Kaynak aranıyor</span></div><div id="injuries"><div class="sk"></div></div><a class="tm-link" href="https://www.transfermarkt.com.tr/trabzonspor/sperrenundverletzungen/verein/449" target="_blank" rel="noopener">Transfermarkt sakatlık listesi ↗</a></div>
+  </div>
+ </section>
+
+ <details class="card" style="margin-top:20px"><summary style="cursor:pointer;font-weight:700">Tanılama (veri gelmezse buraya bak)</summary><pre id="diag" style="white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--muted);margin:10px 0 0">Henüz istek yok…</pre></details>
+ <p class="foot">Veriler ESPN ve Google Haberler kaynaklarından canlı alınır. Otomatik yenileme: 3 dakika.</p>
+</main>
+</div>
+
+<nav class="bn" id="bn">
+ <a href="#home" data-v="home"><svg><use href="#i-home"/></svg>Ana</a>
+ <a href="#news" data-v="news"><svg><use href="#i-news"/></svg>Haber</a>
+ <a href="#table" data-v="table"><svg><use href="#i-table"/></svg>Puan</a>
+ <a href="#matches" data-v="matches"><svg><use href="#i-cal"/></svg>Maç</a>
+ <a href="#europe" data-v="europe"><svg><use href="#i-table"/></svg>Avrupa</a>
+ <a href="#squad" data-v="squad"><svg><use href="#i-users"/></svg>Kadro</a>
+</nav>
+
+<script>
+const ESPN='https://site.api.espn.com/apis/site/v2/sports/soccer';
+const ESPN_V2='https://site.api.espn.com/apis/v2/sports/soccer';
+const TS='997',LG='tur.1';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TZ='Europe/Istanbul';
+const seasonYear=()=>{const d=new Date();return d.getMonth()>=6?d.getFullYear():d.getFullYear()-1};
+const fmt=(d,o)=>new Intl.DateTimeFormat('tr-TR',{timeZone:TZ,...o}).format(new Date(d));
+const fix={'Caykur Rizespor':'Çaykur Rizespor','Kasimpasa':'Kasımpaşa','Eyupspor':'Eyüpspor','Genclerbirligi':'Gençlerbirliği','Istanbul Basaksehir':'Başakşehir','Corum FK':'Çorum FK','Fenerbahce':'Fenerbahçe','Besiktas':'Beşiktaş','Goztepe':'Göztepe','Karagumruk':'Karagümrük','Fatih Karagumruk':'Fatih Karagümrük','Umraniyespor':'Ümraniyespor','Sivasspor':'Sivasspor'};
+const nm=n=>fix[n]||n||'—';
+const ini=n=>({Trabzonspor:'TS',Galatasaray:'GS','Fenerbahçe':'FB','Beşiktaş':'BJK'}[nm(n)]||nm(n).replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g,'').slice(0,3).toLocaleUpperCase('tr-TR'));
+const logo=(t,cls='')=>`<span class="lg ${cls}">${esc(ini(t.name))}${t.logo?`<img src="${esc(t.logo)}" loading="lazy" alt="" onerror="this.remove()">`:''}</span>`;
+const rel=d=>{const s=(new Date(d)-Date.now())/1000,a=Math.abs(s),r=new Intl.RelativeTimeFormat('tr',{numeric:'auto'});if(isNaN(s))return '';if(a<3600)return r.format(Math.round(s/60),'minute');if(a<86400)return r.format(Math.round(s/3600),'hour');if(a<86400*7)return r.format(Math.round(s/86400),'day');return fmt(d,{day:'numeric',month:'short'})};
+
+/* ---------- ağ katmanı ---------- */
+async function tryFetch(u,type='json',signal){const r=await fetch(u,{signal});if(!r.ok)throw new Error(r.status);return type==='json'?await r.json():await r.text()}
+const proxies=[u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
+const DIAG=[];
+const diag=(ok,url,msg)=>{DIAG.push(`${ok?'✓':'✗'} ${url.replace(/^https:\/\//,'')}${msg?' — '+msg:''}`);if(DIAG.length>60)DIAG.shift();const el=$('#diag');if(el)el.textContent=DIAG.join('\n')};
+let usingCache=false;
+function validPayload(url,d){if(!d||typeof d!=='object'||d.code||d.error)return false;if(/\/standings(?:\?|$)/.test(url))return !!d.children?.some(x=>x.standings?.entries?.length);if(/\/schedule(?:\?|$)/.test(url))return Array.isArray(d.events);if(/\/scoreboard(?:\?|$)/.test(url))return Array.isArray(d.events);if(/\/roster(?:\?|$)/.test(url))return Array.isArray(d.athletes)&&d.athletes.length>0;if(/\/news(?:\?|$)/.test(url))return Array.isArray(d.articles);return true}
+window.addEventListener('error',e=>diag(false,'JS hatası',e.message));
+window.addEventListener('unhandledrejection',e=>diag(false,'Promise hatası',String(e.reason?.message||e.reason)));
+async function getJSON(url){
+  const key='c:'+url;
+  const request=async target=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),7000);try{const d=await tryFetch(target,'json',c.signal);if(!validPayload(url,d))throw new Error('geçersiz/boş API yanıtı');return d}finally{clearTimeout(timer)}};
+  try{const d=await request(url);try{localStorage.setItem(key,JSON.stringify(d))}catch{}diag(true,url,'doğrudan');return{d,cached:false}}
+  catch(e){diag(false,url,e.name==='AbortError'?'zaman aşımı':'doğrudan erişim başarısız')}
+  try{const c=localStorage.getItem(key);if(c){const d=JSON.parse(c);if(validPayload(url,d)){usingCache=true;diag(true,url,'son başarılı kayıt');return{d,cached:true}}localStorage.removeItem(key);diag(false,url,'hatalı eski kayıt temizlendi')}}catch{}
+  try{const attempts=proxies.map((proxy,i)=>request(proxy(url)).then(d=>({d,n:'proxy'+(i+1)})));const {d,n}=await Promise.any(attempts);try{localStorage.setItem(key,JSON.stringify(d))}catch{}diag(true,url,n);return{d,cached:false}}
+  catch(e){diag(false,url,'yedek kaynaklar yanıt vermedi')}
+  try{const c=localStorage.getItem(key);if(c){diag(true,url,'önbellek');return{d:JSON.parse(c),cached:true}}}catch{}
+  throw new Error('Ağ kaynaklarına ulaşılamadı');
+}
+async function firstOK(urls,check=d=>d){let last;for(const u of urls){try{const r=await getJSON(u);if(check(r.d))return r}catch(e){last=e}}throw last||new Error('veri yok')}
+
+/* ---------- veri ayrıştırma ---------- */
+const sc=v=>v==null?'':typeof v==='object'?(v.displayValue??v.value??''):v;
+const tm=c=>({id:String(c.team?.id??c.id??''),name:c.team?.displayName||c.team?.name||c.team?.shortDisplayName||'',logo:c.team?.logo||c.team?.logos?.[0]?.href||'',score:sc(c.score),win:!!c.winner});
+function parseEvent(e,lg=''){const c=e.competitions?.[0];if(!c)return null;const h=c.competitors?.find(x=>x.homeAway==='home'),a=c.competitors?.find(x=>x.homeAway==='away');if(!h||!a)return null;const s=(c.status||e.status)?.type||{};return{id:e.id,date:e.date||c.date,state:s.state||'pre',detail:s.shortDetail||s.detail||'',home:tm(h),away:tm(a),venue:c.venue?.fullName||'',lg}}
+const isTS=m=>m.home.id===TS||m.away.id===TS||/trabzon/i.test(m.home.name+m.away.name);
+function result(m){const us=(m.home.id===TS||/trabzon/i.test(m.home.name))?m.home:m.away,th=us===m.home?m.away:m.home,a=+us.score,b=+th.score;if(isNaN(a)||isNaN(b))return'';return a>b?'G':a<b?'M':'B'}
+const stat=(e,n)=>e?.stats?.find(x=>x.name===n||x.abbreviation===n)?.displayValue??'–';
+
+const S={matches:[],table:[],news:[],squad:[],euro:[],injuryReports:[],fail:new Set()};
+const skel=id=>{const el=$(id);if(el)el.innerHTML='<div class="sk"></div><div class="sk"></div>'};
+function fail(ids,key,retry){S.fail.add(key);ids.forEach(id=>{const el=$(id);if(!el)return;if(el.querySelector('table,.fx,.nw,.pl,.inj'))return;el.innerHTML=`<div class="err">Veri alınamadı. <button onclick="load()">Tekrar dene</button></div>`})}
+
+/* ---------- maçlar ---------- */
+function mRow(m){const live=m.state==='in',post=m.state==='post',r=post?result(m):'';
+ const row=(t,other)=>`<div class="fr ${t.win?'w':''}">${logo(t,'sm')}<span class="n">${esc(nm(t.name))}</span>${m.state!=='pre'?`<b>${esc(t.score)}</b>`:''}</div>`;
+ return `<div class="fx"><div class="fd"><b>${fmt(m.date,{day:'2-digit'})}</b>${fmt(m.date,{month:'short'})}</div><div class="ft">${row(m.home)}${row(m.away)}${m.lg?`<small style="color:var(--muted);font-size:11px">${esc(m.lg)}</small>`:''}</div><span class="bd ${live?'live':''}">${live?'● CANLI':post?'MS':fmt(m.date,{hour:'2-digit',minute:'2-digit'})}</span></div>`}
+async function loadMatches(){
+ const y=seasonYear();
+ const base=`${ESPN}/${LG}/teams/${TS}/schedule`,web=`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${LG}/teams/${TS}/schedule`;
+ const groups=[
+  [`${base}?fixture=true`,`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${LG}/teams/${TS}/schedule?fixture=true`],
+  [`${base}?season=${y}`,`${web}?season=${y}`]
+ ];
+ const rs=await Promise.all(groups.map(urls=>firstOK(urls,d=>Array.isArray(d.events)&&d.events.length>0).then(r=>({status:'fulfilled',value:r})).catch(reason=>({status:'rejected',reason}))));
+ const ok=rs.filter(r=>r.status==='fulfilled');if(!ok.length)throw new Error('schedule');
+ const map=new Map();ok.forEach(r=>(r.value.d.events||[]).forEach(e=>{const m=parseEvent(e,'Süper Lig');if(m&&!map.has(m.id))map.set(m.id,m)}));
+ if(!map.size)throw new Error('schedule boş');
+ S.matches=[...map.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));
+ renderMatches();
+}
+function renderMatches(){
+ const all=S.matches,up=all.filter(m=>m.state!=='post'),rc=all.filter(m=>m.state==='post').reverse();
+ const L=(a,n)=>a.length?a.slice(0,n).map(mRow).join(''):'<div class="empty">Şu an gösterilecek maç yok.</div>';
+ $('#upcoming').innerHTML=L(up,8);$('#recent').innerHTML=L(rc,8);$('#mini-up').innerHTML=L(up,3);
+ $('#form').innerHTML=rc.slice(0,5).reverse().map(m=>{const r=result(m);return r?`<span class="fb ${r}">${r}</span>`:''}).join('')+'<small style="color:var(--muted);margin-left:4px">Son 5 maç</small>';
+ renderHero();
+}
+let cdTimer;
+function renderHero(){
+ const all=[...S.matches,...S.euro],next=all.filter(m=>m.state==='pre'||m.state==='in').sort((a,b)=>new Date(a.date)-new Date(b.date))[0],live=next?.state==='in',last=all.filter(m=>m.state==='post').sort((a,b)=>new Date(b.date)-new Date(a.date))[0],m=next||last;
+ if(!m){$('#hero').innerHTML='<div class="hero-tag">Maç bilgisi</div><div style="margin-top:14px;font:700 18px Sora;position:relative;z-index:1">Sıradaki maç henüz açıklanmadı</div>';return}
+ const tag=live?'<i class="dot live"></i>Canlı maç':next?'Sıradaki maç':'Son maç';
+ $('#hero').innerHTML=`<svg class="tiger-mark" viewBox="0 0 120 120" aria-hidden="true"><path class="tiger-line" d="M35 28 23 9l2 32c-9 10-13 22-12 35 1 21 19 34 47 35 28-1 46-14 47-35 1-13-3-25-12-35l2-32-12 19c-8-6-17-9-25-9s-17 3-25 9Z"/><path class="tiger-line" d="M42 53c5-5 12-5 17 0m2 0c5-5 12-5 17 0M49 65l10 6 12-6m-22 13c6 7 18 7 24 0M34 45l9 5m43-5-9 5M29 56l12 5m50-5-12 5M36 69l10 3m38-3-10 3M43 34l8 12m26-12-8 12"/><circle class="tiger-fill" cx="48" cy="56" r="2.5"/><circle class="tiger-fill" cx="72" cy="56" r="2.5"/><path class="tiger-fill" d="m55 67 5-3 5 3-5 4z"/><path class="tiger-line" d="M18 62 7 55m14 20L7 77m95-15 11-7m-14 20 14 2"/></svg><div class="hero-tag">${tag} · ${esc(m.lg||'Süper Lig')}</div>
+ <div class="mt"><div class="t">${logo(m.home)}<span>${esc(nm(m.home.name))}</span></div><div class="vs">${m.state==='pre'?'VS':`<big>${esc(m.home.score)} - ${esc(m.away.score)}</big>${live?esc(m.detail):'Maç sonu'}`}</div><div class="t">${logo(m.away)}<span>${esc(nm(m.away.name))}</span></div></div>
+ <div class="meta">${esc(fmt(m.date,{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}${m.venue?' · '+esc(m.venue):''}</div>
+ ${m.state==='pre'?'<div class="cd" id="cd"></div>':''}`;
+ clearInterval(cdTimer);
+ if(m.state==='pre'){const tick=()=>{let s=Math.max(0,(new Date(m.date)-Date.now())/1000|0);const d=s/86400|0,h=s%86400/3600|0,mi=s%3600/60|0,sn=s%60;const el=$('#cd');if(!el)return;el.innerHTML=[[d,'gün'],[h,'saat'],[mi,'dk'],[sn,'sn']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};tick();cdTimer=setInterval(tick,1000)}
+}
+
+/* ---------- puan durumu ---------- */
+async function loadTable(){
+ const y=seasonYear();
+ const {d}=await firstOK([`${ESPN_V2}/${LG}/standings`,`${ESPN_V2}/${LG}/standings?season=${y}`,`https://site.web.api.espn.com/apis/v2/sports/soccer/${LG}/standings`],d=>d.children?.some(x=>x.standings?.entries?.length));
+ const grp=d.children?.find(x=>x.standings?.entries?.length)||d.children?.[0];
+ const en=grp?.standings?.entries||[];if(!en.length)throw new Error('table');
+ S.table=en.map((e,i)=>({rank:+stat(e,'rank')||i+1,id:String(e.team?.id),name:e.team?.displayName||'',logo:e.team?.logos?.[0]?.href||e.team?.logo||'',o:stat(e,'gamesPlayed'),g:stat(e,'wins'),b:stat(e,'ties'),m:stat(e,'losses'),av:stat(e,'pointDifferential'),p:stat(e,'points')})).sort((a,b)=>a.rank-b.rank);
+ $('#lname').textContent=grp?.name&&!/^overall|league$/i.test(grp.name)?grp.name:'Trendyol Süper Lig';
+ $('#lseason').textContent=d.season?.displayName||d.name||'Güncel sezon';
+ const row=(r,full)=>`<tr class="${r.id===TS?'me':''}"><td class="rk">${r.rank}</td><td><span class="cl">${logo({name:r.name,logo:r.logo},'sm')}${esc(nm(r.name))}</span></td><td>${r.o}</td>${full?`<td>${r.g}</td><td>${r.b}</td><td>${r.m}</td>`:''}<td class="${String(r.av).startsWith('-')?'neg':''}">${r.av}</td><td class="pt">${r.p}</td></tr>`;
+ $('#full-table').innerHTML=`<table><thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>${S.table.map(r=>row(r,1)).join('')}</tbody></table>`;
+ let i=S.table.findIndex(r=>r.id===TS);if(i<0)i=0;const a=Math.max(0,Math.min(i-2,S.table.length-5));
+ $('#mini-table').innerHTML=`<table><thead><tr><th>#</th><th>Takım</th><th>O</th><th>AV</th><th>P</th></tr></thead><tbody>${S.table.slice(a,a+5).map(r=>row(r,0)).join('')}</tbody></table>`;
+}
+
+/* ---------- haberler ---------- */
+const GN='https://news.google.com/rss/search?q='+encodeURIComponent('Trabzonspor when:7d')+'&hl=tr&gl=TR&ceid=TR:tr';
+function splitTitle(t){const i=t.lastIndexOf(' - ');return i>0?[t.slice(0,i),t.slice(i+3)]:[t,'']}
+async function fetchNews(){
+ const u='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(GN);
+ try{const j=await jsonpRequest(u);if(j.status==='ok'&&j.items?.length)return{src:'Google Haberler · canlı',items:j.items.map(i=>{const[t,s]=splitTitle(i.title||'');return{title:t,source:s||i.author||'Haber kaynağı',link:i.link,date:i.pubDate||'',img:i.thumbnail||i.enclosure?.link||''}})}}catch(e){diag(false,'Trabzonspor haber akışı','RSS kaynağına ulaşılamadı')}
+ try{const {d}=await getJSON(`${ESPN}/${LG}/news?limit=50`);const a=d.articles||[],r=a.filter(x=>/trabzon/i.test((x.headline||'')+' '+(x.description||'')));if(r.length)return{src:'ESPN · Trabzonspor haberleri',items:r.map(x=>({title:x.headline,source:'ESPN',link:x.links?.web?.href,date:x.published,img:x.images?.[0]?.url||''}))}}catch{}
+ return{src:'Canlı haber araması',items:[{title:'Trabzonspor haberlerini canlı aç',source:'Google Haberler',link:'https://news.google.com/search?q=Trabzonspor&hl=tr&gl=TR&ceid=TR%3Atr',date:new Date().toISOString(),img:''}]};
+}
+function jsonpRequest(url,timeoutMs=10000){return new Promise((resolve,reject)=>{const cb='__tsNews_'+Date.now()+'_'+Math.random().toString(36).slice(2),script=document.createElement('script');let done=false;const finish=(err,data)=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();err?reject(err):resolve(data)};const timer=setTimeout(()=>finish(new Error('Haber isteği zaman aşımına uğradı')),timeoutMs);window[cb]=data=>finish(null,data);script.onerror=()=>finish(new Error('Haber servisi yanıt vermedi'));script.src=url+(url.includes('?')?'&':'?')+'callback='+encodeURIComponent(cb);script.async=true;document.head.appendChild(script)})}
+const nCard=n=>`<a class="nw" href="${esc(n.link)}" target="_blank" rel="noopener"><div class="ni" style="${n.img?`background-image:url('${esc(n.img)}')`:''}">${n.img?'':'TS'}</div><div><h4>${esc(n.title)}</h4><small>${n.source?`<b>${esc(n.source)}</b> · `:''}${esc(rel(n.date))}</small></div></a>`;
+async function loadNews(){
+ const r=await fetchNews();const seen=new Set();
+ S.news=r.items.filter(n=>n.title&&n.link&&!seen.has(n.title)&&seen.add(n.title)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ if(!S.news.length)throw new Error('news');
+ $('#news-src').textContent=r.src;$('#news').innerHTML=S.news.slice(0,30).map(nCard).join('');$('#mini-news').innerHTML=S.news.slice(0,4).map(nCard).join('');
+ if(!S.injuryReports.length){const related=S.news.filter(n=>/sakat|sakatl|sağlık|tedavi|dönüş|antrenman/i.test(n.title));if(related.length){S.injuryReports=related;renderInjuries(S.injuryReports)}}
+}
+
+/* ---------- kadro & sağlık ---------- */
+const POS=[['Tümü',null],['Kaleci',/kaleci|goal|^g/i],['Defans',/defen|defans|back|^d/i],['Orta Saha',/mid|orta|^m/i],['Forvet',/forw|strik|attack|wing|^f/i]];
+function posOf(p){const s=(p.position?.displayName||p.position?.name||p.position?.abbreviation||'');for(const [n,re] of POS.slice(1))if(re.test(s))return n;return 'Diğer'}
+let posFilter='Tümü';
+async function loadSquad(){
+ const {d}=await firstOK([`${ESPN}/${LG}/teams/${TS}/roster`,`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${LG}/teams/${TS}/roster`,`${ESPN}/all/teams/${TS}/roster`],d=>d.athletes?.length);
+ let a=d.athletes||[];if(a[0]?.items)a=a.flatMap(g=>g.items.map(p=>({...p,_g:g.position})));
+ if(!a.length)throw new Error('squad');
+ S.squad=a.map(p=>({name:p.fullName||p.displayName,no:p.jersey||'',pos:posOf(p),posName:p.position?.displayName||p.position?.name||'',age:p.age||'',nat:p.citizenship||p.birthPlace?.country||'',inj:(p.injuries||[])[0]||null})).sort((x,y)=>(+x.no||99)-(+y.no||99));
+ $('#sq-count').textContent=S.squad.length+' oyuncu';renderSquad();renderInjuries(S.injuryReports);
+}
+function renderSquad(){
+ const cats=POS.map(x=>x[0]);$('#pos-chips').innerHTML=cats.map(c=>`<button class="chip ${c===posFilter?'on':''}" data-pos="${c}">${c}</button>`).join('');
+ const list=S.squad.filter(p=>posFilter==='Tümü'||p.pos===posFilter);
+ $('#squad').innerHTML=list.length?list.map(p=>`<div class="pl"><div class="no">${esc(p.no||'–')}</div><div style="min-width:0"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</b><small>${esc(p.posName||p.pos)}${p.age?' · '+esc(p.age)+' yaş':''}${p.nat?' · '+esc(p.nat):''}</small></div></div>`).join(''):'<div class="empty">Bu pozisyonda oyuncu yok.</div>';
+}
+function normName(s){return String(s||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function injuryPlayers(item){const t=normName(`${item.playerName||''} ${item.title||''} ${item.description||''}`);return S.squad.filter(p=>{const n=normName(p.name),last=n.split(' ').at(-1);return(item.playerName&&normName(item.playerName)===n)||(n.length>5&&t.includes(n))||(last&&last.length>=5&&t.includes(last))})}
+function renderInjuries(items=[]){const el=$('#injuries');if(!el)return;const official=S.squad.filter(p=>p.inj),officialNames=new Set(official.map(p=>normName(p.name))),sorted=[...items].sort((a,b)=>new Date(b.date)-new Date(a.date)),byPlayer=new Map(),general=[];for(const n of sorted){const found=injuryPlayers(n).filter(p=>!officialNames.has(normName(p.name)));if(!found.length){if(n.playerName&&!officialNames.has(normName(n.playerName))&&general.length<3)general.push(n);else if(!n.playerName&&general.length<3)general.push(n);continue}found.forEach(p=>{if(!byPlayer.has(p.name))byPlayer.set(p.name,{p,n})})}let html=official.map(p=>{const i=p.inj;return `<div class="inj"><div class="no">${esc(p.no||'–')}</div><div><b>${esc(p.name)}</b><small>${esc(i.type?.description||i.details?.type||i.longComment||i.shortComment||'Kulüp/kaynak sağlık kaydı')}</small></div><span class="tg">${esc(i.status||'Sakatlık kaydı')}</span></div>`}).join('');html+=[...byPlayer.values()].map(({p,n})=>`<div class="inj"><div class="no">${esc(p.no||'–')}</div><div><b>${esc(p.name)}</b>${n.source==='Transfermarkt'?`<small>${esc(n.title)}</small><small>${n.endDate?'Tahmini dönüş: '+esc(n.endDate)+' · ':''}<a href="${esc(n.link)}" target="_blank" rel="noopener">Transfermarkt · ${esc(n.sourceDate||'Güncel liste')}</a></small>`:`<small><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a></small><small>${esc(n.source||'Haber kaynağı')} · ${esc(rel(n.date))}</small>`}</div><span class="${n.source==='Transfermarkt'?'tg':'pill'}">${n.source==='Transfermarkt'?'Sakat':'Son haber'}</span></div>`).join('');html+=general.map(n=>`<a class="inj-news" href="${esc(n.link)}" target="_blank" rel="noopener"><b>${n.playerName?esc(n.playerName)+' · ':''}${esc(n.title)}</b><small>${esc(n.source||'Haber kaynağı')}${n.source==='Transfermarkt'?' · '+esc(n.sourceDate||'Güncel liste'):' · '+esc(rel(n.date))}</small></a>`).join('');if(!html)html='<div class="empty">Kaynaklarda şu anda sakatlık kaydı görünmüyor.</div><a class="links" style="display:inline-flex" href="https://www.transfermarkt.com.tr/trabzonspor/sperrenundverletzungen/verein/449" target="_blank" rel="noopener">Sakatlık listesini aç ↗</a>';el.innerHTML=html+'<p class="inj-note">Transfermarkt listesi veya son 30 günlük haberler kullanılır. Haber ve tahmini dönüş tarihleri kesin maç kadrosu bilgisi değildir.</p>'}
+async function fetchTransfermarktInjuries(){const page='https://www.transfermarkt.com.tr/trabzonspor/sperrenundverletzungen/verein/449',urls=[u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];for(const proxy of urls){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);let html;try{html=await tryFetch(proxy(page),'text',c.signal)}finally{clearTimeout(t)}const doc=new DOMParser().parseFromString(html,'text/html'),tables=[...doc.querySelectorAll('table.items')],table=tables.find(x=>/sakat|verletzung|injur/i.test((x.parentElement?.parentElement?.innerText||'')+' '+(x.innerText||'')))||tables[0];if(!table)continue;const out=[...table.querySelectorAll('tbody tr')].map(tr=>{const a=tr.querySelector('a[href*="/profil/spieler/"]');if(!a)return null;const cells=[...tr.querySelectorAll('td')].map(td=>td.innerText.replace(/\s+/g,' ').trim()).filter(Boolean),name=a.innerText.trim(),others=cells.filter(x=>normName(x)!==normName(name)),reason=others.find(x=>/ameliyat|sakat|yaralan|yırt|bağ|kas|diz|ayak|baldır|adductor|antrenman|hastalık|bilinmiyor/i.test(x))||others.find(x=>!/^[0-9]+$/.test(x))||'Sakatlık bilgisi';const dates=others.filter(x=>/\d{1,2}\.??\s*[A-Za-zÇĞİÖŞÜçğıöşü]+\s*\.?\s*\d{4}/i.test(x));return{playerName:name,title:reason,source:'Transfermarkt',sourceDate:'Canlı liste',endDate:dates.at(-1)||'',link:new URL(a.getAttribute('href'),page).href,date:new Date().toISOString()}}).filter(Boolean);if(out.length)return out;diag(true,page,'sakatlık tablosu boş');return[]}catch(e){diag(false,page,'proxy erişimi başarısız')}}return null}
+async function loadInjuries(){const key='ts:injuries:reports:v2',ttl=6*60*60*1000,query='Trabzonspor (sakat OR sakatlık OR sağlık durumu) (Batagov OR "Aral Şimşir" OR Franculino OR "Okay Yokuşlu" OR Malinovskyi OR Folcarelli OR "Wagner Pina" OR "Ernest Muçi") when:30d',feed='https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=tr&gl=TR&ceid=TR:tr',url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed);const tm=await fetchTransfermarktInjuries();if(tm?.length){S.injuryReports=tm;$('#injury-updated').textContent='Transfermarkt · canlı';renderInjuries(tm);return}let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch{}let items=Array.isArray(saved?.items)?saved.items:[];if(!saved||Date.now()-saved.at>ttl){try{const d=await jsonpRequest(url,8000);if(d.status==='ok'&&Array.isArray(d.items)){items=d.items.map(i=>{const[t,source]=splitTitle(i.title||'');return{title:t,source:source||i.author||'Haber kaynağı',link:i.link,date:i.pubDate||'',description:i.description||''}});try{localStorage.setItem(key,JSON.stringify({at:Date.now(),items}))}catch{}}}catch{}}const cutoff=Date.now()-30*86400000,feedItems=items.filter(x=>x.title&&x.link&&new Date(x.date).getTime()>=cutoff);if(feedItems.length){S.injuryReports=feedItems;$('#injury-updated').textContent=saved&&Date.now()-saved.at<=ttl?'Haber önbelleği':'Son haberler'}else if(!S.injuryReports.length){S.injuryReports=S.news.filter(n=>/sakat|sakatl|sağlık|tedavi|dönüş|antrenman/i.test(n.title));$('#injury-updated').textContent=S.injuryReports.length?'Haberlerden':'TM bağlantısı'}renderInjuries(S.injuryReports)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-pos]');if(c){posFilter=c.dataset.pos;renderSquad()}const ec=e.target.closest('[data-ecomp]');if(ec){euroUserSelected=true;euroSelection=ec.dataset.ecomp;loadEuroTable(euroSelection)}const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+/* ---------- Avrupa ---------- */
+const EURO_COMP=[
+ {key:'conf',slug:'uefa.europa.conf',name:'UEFA Konferans Ligi',link:'uefa.europa.conf'},
+ {key:'europa',slug:'uefa.europa',name:'UEFA Avrupa Ligi',link:'uefa.europa'},
+ {key:'champions',slug:'uefa.champions',name:'UEFA Şampiyonlar Ligi',link:'uefa.champions'}
+];
+const EURO_TABLES={};let euroSelection='conf',euroUserSelected=false;const euroBoardCache=new Map();
+function localDateKey(date){const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date),v={};p.forEach(x=>v[x.type]=x.value);return `${v.year}${v.month}${v.day}`}
+function nextThursdayKeys(count=6){const now=new Date(),out=[];for(let i=1;i<=70&&out.length<count;i++){const d=new Date(now);d.setDate(now.getDate()+i);if(d.getDay()===4)out.push(localDateKey(d))}return out}
+function recentDayKeys(count=3){const now=new Date(),out=[];for(let i=0;i<count;i++){const d=new Date(now);d.setDate(now.getDate()-i);out.push(localDateKey(d))}return out}
+async function euroScoreboard(slug,date){const key=`${slug}:${date}`,cached=euroBoardCache.get(key);if(cached&&Date.now()-cached.at<20*60*1000)return cached.data;const {d}=await firstOK([`${ESPN}/${slug}/scoreboard?dates=${date}`,`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${date}`],x=>Array.isArray(x.events));euroBoardCache.set(key,{data:d,at:Date.now()});return d}
+function renderEuroTable(key){
+ const comp=EURO_COMP.find(x=>x.key===key)||EURO_COMP[0],data=EURO_TABLES[key];
+ $$('#euro-tabs [data-ecomp]').forEach(b=>b.classList.toggle('on',b.dataset.ecomp===comp.key));
+ $('#euro-table-title').textContent=comp.name;$('#euro-links').innerHTML=`<a href="https://www.espn.com/soccer/standings/_/league/${comp.link}" target="_blank" rel="noopener">Tam UEFA tablosu ↗</a>`;
+ const grp=data?.children?.find(x=>x.standings?.entries?.length)||data?.children?.[0],entries=grp?.standings?.entries||[];
+ if(!entries.length){$('#euro-table').innerHTML='<div class="empty">Bu turnuvanın puan tablosuna şu anda ulaşılamadı.</div>';$('#euro-rank').textContent='Tablo alınamadı';return}
+ const rows=[...entries].sort((a,b)=>(+stat(a,'rank')||999)-(+stat(b,'rank')||999));
+ const ts=rows.find(e=>String(e.team?.id)===TS),rank=ts?stat(ts,'rank'):'';
+ $('#euro-rank').textContent=ts?`Trabzonspor · ${rank}. sıra · ${stat(ts,'points')} puan`:'Trabzonspor bu turnuvada yer almıyor';
+ const row=e=>`<tr class="${String(e.team?.id)===TS?'me':''}"><td class="rk">${esc(stat(e,'rank'))}</td><td><span class="cl">${logo({name:e.team?.displayName||'',logo:e.team?.logos?.[0]?.href||''},'sm')}${esc(nm(e.team?.displayName||''))}</span></td><td>${esc(stat(e,'gamesPlayed'))}</td><td>${esc(stat(e,'wins'))}</td><td>${esc(stat(e,'ties'))}</td><td>${esc(stat(e,'losses'))}</td><td>${esc(stat(e,'pointDifferential'))}</td><td class="pt">${esc(stat(e,'points'))}</td></tr>`;
+ $('#euro-table').innerHTML=`<table><thead><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>P</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table>`;
+}
+async function loadEuroTable(key){if(EURO_TABLES[key]){renderEuroTable(key);return}const comp=EURO_COMP.find(x=>x.key===key)||EURO_COMP[0];$('#euro-table-title').textContent=comp.name;$('#euro-table').innerHTML='<div class="sk"></div><div class="sk"></div>';try{const {d}=await firstOK([`${ESPN_V2}/${comp.slug}/standings`,`https://site.web.api.espn.com/apis/v2/sports/soccer/${comp.slug}/standings`],x=>x.children?.some(g=>g.standings?.entries?.length));EURO_TABLES[key]=d;renderEuroTable(key)}catch{renderEuroTable(key)}}
+async function loadEurope(){
+ const year=seasonYear();
+ const detected=await Promise.all(EURO_COMP.map(async comp=>{
+  const api=`${ESPN}/${comp.slug}/teams/${TS}/schedule`,web=`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${comp.slug}/teams/${TS}/schedule`;
+  const [fixtures,season,table]=await Promise.allSettled([
+   firstOK([`${api}?fixture=true&season=${year}`,`${web}?fixture=true&season=${year}`],d=>Array.isArray(d.events)),
+   firstOK([`${api}?season=${year}`,`${web}?season=${year}`],d=>Array.isArray(d.events)),
+   firstOK([`${ESPN_V2}/${comp.slug}/standings`,`https://site.web.api.espn.com/apis/v2/sports/soccer/${comp.slug}/standings`],d=>d.children?.some(g=>g.standings?.entries?.length))
+  ]);
+  const events=[...(fixtures.status==='fulfilled'?fixtures.value.d.events:[]),...(season.status==='fulfilled'?season.value.d.events:[])];
+  const games=events.map(e=>parseEvent(e,comp.name)).filter(m=>m&&isTS(m));
+  const tableData=table.status==='fulfilled'?table.value.d:null;
+  const listed=(tableData?.children||[]).some(g=>g.standings?.entries?.some(e=>String(e.team?.id)===TS));
+  const unique=new Map(games.map(m=>[m.id,m]));
+  return{comp,games:[...unique.values()],table:tableData,active:games.length>0||listed,seasonName:fixtures.status==='fulfilled'?fixtures.value.d.season?.displayName:season.status==='fulfilled'?season.value.d.season?.displayName:''};
+ }));
+ const active=detected.filter(x=>x.active);
+ S.euro=active.flatMap(x=>x.games).sort((a,b)=>new Date(a.date)-new Date(b.date));
+ if(!euroUserSelected&&active.length){euroSelection=active[0].comp.key}
+ active.forEach(x=>{if(x.table)EURO_TABLES[x.comp.key]=x.table});
+ const upcoming=S.euro.filter(m=>m.state==='pre'||m.state==='in').sort((a,b)=>new Date(a.date)-new Date(b.date));
+ const recent=S.euro.filter(m=>m.state==='post').sort((a,b)=>new Date(b.date)-new Date(a.date));
+ const none='<div class="empty">Şu an için Avrupa maçı bulunmuyor. Yeni turnuva fikstürü açıklandığında otomatik güncellenecek.</div>';
+ $('#euro-upcoming').innerHTML=upcoming.length?upcoming.map(mRow).join(''):none;
+ $('#euro-recent').innerHTML=recent.length?recent.map(mRow).join(''):'<div class="empty">Bu sezon için sonuçlanmış Avrupa maçı yok.</div>';
+ $('#mini-euro').innerHTML=upcoming.length?upcoming.slice(0,2).map(mRow).join(''):recent.slice(0,1).map(mRow).join('')||'<div class="empty">Avrupa maçı yok.</div>';
+ $('#euro-season').textContent=active.length?active.map(x=>x.seasonName||x.comp.name).join(' · '):`${year}/${String(year+1).slice(-2)} · henüz maç yok`;
+ $('#euro-table-title').textContent=active.length?EURO_COMP.find(x=>x.key===euroSelection)?.name||active[0].comp.name:'Avrupa turnuvası';
+ if(!active.length){$('#euro-rank').textContent='Trabzonspor Avrupa tablosunda değil';$('#euro-table').innerHTML=none;$('#euro-links').innerHTML=''}else renderEuroTable(euroSelection);
+ renderHero();
+}
+
+/* ---------- yükleme ---------- */
+let busy=false;
+async function load(manual){
+ if(busy)return;busy=true;usingCache=false;S.fail.clear();$('#refresh').classList.add('spin');setStatus('warn','Yenileniyor…');
+ const jobs={matches:[loadMatches,['#upcoming','#recent','#mini-up']],table:[loadTable,['#full-table','#mini-table']],news:[loadNews,['#news','#mini-news']],squad:[loadSquad,['#squad']],injuries:[loadInjuries,['#injuries']],euro:[loadEurope,['#euro-upcoming','#euro-recent','#euro-table','#mini-euro']]};
+ try{await Promise.all(Object.entries(jobs).map(async([k,[fn,ids]])=>{try{await fn()}catch(e){console.warn(k,e);fail(ids,k);if(k==='matches'&&!$('#hero').querySelector('.mt'))$('#hero').innerHTML='<div class="hero-tag">Maç bilgisi</div><div style="margin-top:14px;font:700 17px Sora;position:relative;z-index:1">Fikstür alınamadı</div><div class="meta" style="text-align:left;margin-top:8px">Birkaç saniye sonra yenileyin.</div>'}}));const f=S.fail.size,t=fmt(Date.now(),{hour:'2-digit',minute:'2-digit'});setStatus(f===0?(usingCache?'warn':'ok'):f<5?'warn':'bad',usingCache?`Son kayıt · ${t}`:f===0?`Canlı · ${t}`:f<5?`Kısmi veri · ${t}`:'Bağlantı yok')}
+ finally{$('#refresh').classList.remove('spin');busy=false}
+}
+function setStatus(c,t){$('#sdot').className='dot '+c;$('#stxt').textContent=t}
+
+/* ---------- gezinme & tema ---------- */
+const titles={home:'Genel Bakış',news:'Haberler',table:'Puan Durumu',matches:'Maçlar',europe:'Avrupa Kupaları',squad:'Kadro & Sağlık'};
+function show(v){if(!titles[v])v='home';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#title').textContent=titles[v];window.scrollTo({top:0})}
+function go(v){location.hash=v}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+$('#refresh').onclick=()=>load(true);
+const root=document.documentElement,saved=localStorage.getItem('theme');
+root.dataset.theme=saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+$('#theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}};
+load();setInterval(()=>{if(!document.hidden)load()},180000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+</script>
+</body>
+</html>
